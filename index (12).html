@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f0f0f">
+  <meta name="description" content="R.Tube — aplikasi video mobile.">
+  <title>R.Tube</title>
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root{--bg:#0f0f0f;--panel:#181818;--panel2:#222;--text:#f1f1f1;--muted:#aaa;--line:#303030;--accent:#ff3434;--radius:15px}
+*{box-sizing:border-box}html{background:var(--bg);scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+button,input{font:inherit}button{cursor:pointer;color:inherit}.topbar{height:58px;position:sticky;top:0;z-index:20;background:rgba(15,15,15,.96);backdrop-filter:blur(14px);display:flex;align-items:center;gap:14px;padding:0 14px;border-bottom:1px solid rgba(255,255,255,.04)}
+.icon-btn{border:0;background:transparent;font-size:25px;width:34px;height:38px;display:grid;place-items:center}.brand{display:flex;align-items:center;gap:8px;color:var(--text);text-decoration:none;font-size:17px;font-weight:800;letter-spacing:-.7px}.brand-mark{width:27px;height:20px;border-radius:7px;background:var(--accent);display:grid;place-items:center;font-size:12px;color:white}.brand-light{font-weight:500;margin-left:3px}.top-actions{margin-left:auto;display:flex;align-items:center;gap:8px}.avatar,.profile-large{border:0;border-radius:50%;background:#35485c;color:white;width:31px;height:31px;font-weight:700;display:grid;place-items:center}
+.search-wrap{padding:9px 14px 2px}.search-form{display:flex;background:#222;border:1px solid #383838;border-radius:24px;overflow:hidden;height:42px}.search-form input{min-width:0;flex:1;background:transparent;border:0;color:white;padding:0 16px;outline:0}.search-form button{border:0;background:#303030;padding:0 18px;font-weight:600}
+.page{display:none;padding:10px 0 28px}.page.active{display:block}.chips{display:flex;gap:9px;overflow-x:auto;padding:9px 14px 15px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{white-space:nowrap;border:0;border-radius:8px;padding:9px 13px;background:#272727;color:#eee;font-size:13px;font-weight:600}.chip.active{background:#f1f1f1;color:#161616}
+.section-heading{display:flex;align-items:center;justify-content:space-between;padding:8px 15px 12px}.section-heading h1{font-size:19px;margin:0;font-weight:800;letter-spacing:-.5px}.section-heading h2{font-size:17px;margin:0}.status{font-size:11px;color:var(--muted);background:#222;padding:6px 9px;border-radius:20px}
+.video-grid{display:grid;grid-template-columns:1fr;gap:23px}.video-card{min-width:0;animation:rise .35s ease both}.thumb-wrap{position:relative;aspect-ratio:16/9;background:#252525;overflow:hidden}.thumb{width:100%;height:100%;object-fit:cover;display:block}.duration{position:absolute;right:9px;bottom:8px;background:rgba(0,0,0,.85);font-size:11px;font-weight:700;padding:3px 5px;border-radius:4px}.video-details{display:flex;gap:11px;padding:10px 13px 0}.channel-dot{width:37px;height:37px;flex:0 0 37px;border-radius:50%;background:#303c4a;display:grid;place-items:center;font-weight:700}.video-copy{min-width:0;flex:1}.video-copy h3{font-size:14px;line-height:1.4;margin:0 0 5px;font-weight:650;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.video-copy p{font-size:12px;color:var(--muted);margin:2px 0;line-height:1.45}.more-btn{background:transparent;border:0;color:#aaa;font-size:20px;align-self:flex-start}.load-more{display:block;margin:25px auto 10px;padding:11px 20px;border:1px solid #444;border-radius:22px;background:#222;font-weight:600}
+.bottom-nav{position:fixed;z-index:30;bottom:0;left:0;right:0;height:calc(62px + env(safe-area-inset-bottom));padding:5px 5px env(safe-area-inset-bottom);display:flex;justify-content:space-around;align-items:center;background:rgba(15,15,15,.97);border-top:1px solid #292929}.nav-item{flex:1;border:0;background:transparent;display:flex;align-items:center;justify-content:center;gap:3px;flex-direction:column;color:#aaa;min-width:0}.nav-item span{font-size:22px;line-height:25px}.nav-item small{font-size:10px}.nav-item.active{color:white}.create-btn span{font-size:29px;border:1px solid #777;border-radius:13px;width:43px;height:34px;display:grid;place-items:center}
+.shorts-placeholder,.empty-state{text-align:center;padding:55px 28px;color:var(--muted)}.shorts-play{margin:auto;width:72px;height:72px;border-radius:22px;background:#292929;color:var(--accent);display:grid;place-items:center;font-size:32px}.shorts-placeholder h2,.empty-state h2{color:white;font-size:18px}.primary-btn,.subscribe-btn{background:#f1f1f1;color:#111;border:0;border-radius:22px;padding:11px 17px;font-weight:700}.empty-icon{font-size:42px}.profile-card{display:flex;align-items:center;gap:14px;padding:18px 16px;border-bottom:1px solid var(--line)}.profile-large{width:54px;height:54px;font-size:22px}.profile-card p{font-size:12px;color:var(--muted);margin:5px 0}.library-links{padding:10px 15px}.library-item{display:flex;width:100%;align-items:center;gap:15px;background:none;border:0;padding:15px 3px;text-align:left}.library-item>span:first-child{font-size:22px;width:25px}.library-item div{flex:1}.library-item b{display:block;font-size:14px}.library-item small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.player-page{padding-top:0}.back-btn{margin:10px 14px;background:none;border:0;color:#ddd}.player-frame{width:100%;aspect-ratio:16/9;background:#000;display:grid;place-items:center}.player-frame iframe{width:100%;height:100%;border:0}.player-loading{color:#888;font-size:13px}.player-info{padding:14px}.player-info h1{font-size:17px;line-height:1.4;margin:0 0 7px}.player-meta{font-size:12px;color:var(--muted)}.player-actions{display:flex;gap:8px;overflow:auto;padding:15px 0}.player-actions button{white-space:nowrap;background:#292929;border:0;border-radius:20px;padding:9px 13px;font-size:12px}.channel-row{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.channel-avatar{width:39px;height:39px;border-radius:50%;background:#34495e;display:grid;place-items:center;font-weight:700}.channel-copy{flex:1}.channel-copy b,.channel-copy small{display:block}.channel-copy b{font-size:13px}.channel-copy small{font-size:11px;color:var(--muted);margin-top:3px}.subscribe-btn{padding:9px 14px;font-size:12px}.description{background:#242424;padding:12px;border-radius:12px;margin:12px 0;font-size:12px;line-height:1.6;color:#ddd;white-space:pre-wrap}
+.settings-card{margin:10px 14px 16px;padding:16px;background:#1b1b1b;border:1px solid #303030;border-radius:14px}.settings-card h2{font-size:15px;margin:0 0 15px}.settings-card label{display:block;font-size:12px;color:#ccc;margin:15px 0 7px}.settings-card input{width:100%;padding:12px;border-radius:9px;background:#101010;color:white;border:1px solid #444;outline:0}.settings-note,.hint{font-size:12px;line-height:1.6;color:#aaa}.settings-actions{display:flex;gap:8px;margin-top:12px}.secondary-btn{background:#333;border:0;border-radius:22px;padding:10px 16px}.feedback{font-size:12px;color:#9bd6a6}.toast{position:fixed;bottom:85px;left:50%;transform:translate(-50%,15px);opacity:0;pointer-events:none;background:#eee;color:#111;padding:10px 16px;border-radius:24px;font-size:12px;transition:.25s;z-index:50;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(min-width:700px){body{max-width:1200px;margin:auto}.topbar{padding:0 25px}.search-wrap{max-width:620px;margin:0 auto}.video-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 16px;padding:0 15px}.thumb-wrap{border-radius:12px}.bottom-nav{max-width:1200px;margin:auto}.player-page{max-width:850px;margin:auto}}
+@media(min-width:1050px){.video-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* ===== R.Tube — Liquid Glass bottom nav (iOS 26 style) ===== */
+#appMain{padding-bottom:104px}
+.bottom-nav{left:50%;right:auto;transform:translateX(-50%);width:min(92vw,400px);bottom:calc(12px + env(safe-area-inset-bottom));height:64px;padding:6px;border-radius:999px;background:rgba(255,255,255,.09);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);border:1px solid rgba(255,255,255,.2);box-shadow:0 8px 32px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.25);touch-action:none;user-select:none;-webkit-user-select:none}
+.nav-item{position:relative;z-index:1;border-radius:999px;color:rgba(255,255,255,.5);transition:transform .3s cubic-bezier(.34,1.56,.64,1),color .15s}
+.nav-item.active,.nav-item.hot{color:#fff}
+.nav-item.pressed{transform:scale(.84)}
+.create-btn span{border:0;width:auto;height:auto;font-size:30px}
+.liquid-blob{position:absolute;top:6px;bottom:6px;left:0;z-index:0;pointer-events:none;transition:transform .5s cubic-bezier(.34,1.56,.64,1),width .5s cubic-bezier(.34,1.56,.64,1)}
+.liquid-blob i{position:absolute;inset:0;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,.1));border:1px solid rgba(255,255,255,.32);box-shadow:inset 0 1px 1px rgba(255,255,255,.65),0 4px 14px rgba(0,0,0,.35)}
+.liquid-blob i::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(ellipse at 30% 15%,rgba(255,255,255,.5),transparent 55%)}
+/* Fix backdrop-filter: kaca pindah ke ::before (sibling visual blob), nav sendiri TANPA backdrop-filter */
+.bottom-nav{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border:0;box-shadow:none}
+.bottom-nav::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:999px;background:rgba(255,255,255,.1);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);border:1px solid rgba(255,255,255,.2);box-shadow:0 8px 32px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.3)}
+.liquid-blob i{background:rgba(255,255,255,.15);-webkit-backdrop-filter:blur(10px) brightness(1.25) saturate(1.5);backdrop-filter:blur(10px) brightness(1.25) saturate(1.5);box-shadow:0 0 18px rgba(255,255,255,.18),inset 0 1px 1px rgba(255,255,255,.7)}
+
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <button class="icon-btn" id="menuBtn" aria-label="Buka menu">☰</button>
+    <a class="brand" href="#" data-page="home"><span class="brand-mark">▶</span><span>R<span class="brand-light">.Tube</span></span></a>
+    <div class="top-actions">
+      <button class="icon-btn" id="castBtn" aria-label="Cast">▣</button>
+      <button class="icon-btn" id="searchFocusBtn" aria-label="Cari">⌕</button>
+      <button class="avatar" id="profileBtn" aria-label="Profil">R</button>
+    </div>
+  </header>
+
+  <section class="search-wrap" id="searchWrap">
+    <form id="searchForm" class="search-form">
+      <input id="searchInput" type="search" placeholder="Telusuri atau tempel link video" autocomplete="off">
+      <button type="submit">Cari</button>
+    </form>
+  </section>
+
+  <main id="appMain">
+    <section id="homePage" class="page active">
+      <nav class="chips" id="categoryChips" aria-label="Kategori">
+        <button class="chip active" data-query="trending">Untuk Anda</button>
+        <button class="chip" data-query="music">Musik</button>
+        <button class="chip" data-query="gaming">Gaming</button>
+        <button class="chip" data-query="news">Berita</button>
+        <button class="chip" data-query="technology">Teknologi</button>
+        <button class="chip" data-query="sports">Olahraga</button>
+      </nav>
+      <div class="section-heading"><h1>Video pilihan</h1><span id="apiStatus" class="status">Mode demo</span></div>
+      <div id="videoGrid" class="video-grid"></div>
+      <button class="load-more" id="loadMoreBtn">Muat video lainnya</button>
+    </section>
+
+    <section id="searchPage" class="page">
+      <div class="section-heading"><h1>Hasil pencarian</h1></div>
+      <div id="searchResults" class="video-grid"></div>
+    </section>
+
+    <section id="shortsPage" class="page">
+      <div class="section-heading"><h1>Shorts</h1><span class="status">Video vertikal</span></div>
+      <div class="shorts-placeholder" id="shortsPlaceholder"><div class="shorts-play">▶</div><h2>Temukan video pendek</h2><p>Hubungkan YouTube Data API untuk memuat hasil pencarian video pendek.</p><button class="primary-btn" data-page="search">Cari Shorts</button></div>
+    <div id="shortsGrid" class="video-grid"></div>
+    </section>
+
+    <section id="subscriptionsPage" class="page">
+      <div class="section-heading"><h1>Subscription</h1></div>
+      <form id="channelForm" class="search-form" style="margin:6px 14px 10px"><input id="channelInput" placeholder="@namachannel atau ID (UC…)" autocomplete="off"><button type="submit">Tambah</button></form>
+      <div id="channelChips" class="chips"></div>
+      <p id="subsNote" class="settings-note" style="padding:0 16px"></p>
+      <div id="subsFeed" class="video-grid"></div>
+    </section>
+
+    <section id="libraryPage" class="page">
+      <div class="section-heading"><h1>Anda</h1></div>
+      <div class="profile-card"><div class="profile-large">R</div><div><strong>R.Tube User</strong><p>Profil lokal perangkat</p></div></div>
+      <div class="library-links">
+        <button class="library-item" data-action="history"><span>◷</span><div><b>Histori</b><small>Video yang pernah dibuka</small></div><span>›</span></button>
+        <button class="library-item" data-action="saved"><span>▣</span><div><b>Video tersimpan</b><small>Daftar simpanan lokal</small></div><span>›</span></button>
+        <button class="library-item" data-action="settings"><span>⚙</span><div><b>Pengaturan API</b><small>Tambahkan konfigurasi API milikmu</small></div><span>›</span></button>
+      </div>
+    </section>
+
+    <section id="playerPage" class="page player-page">
+      <button class="back-btn" id="backBtn">← Kembali</button>
+      <div class="player-frame" id="playerFrame"><div class="player-loading">Pilih video untuk mulai menonton</div></div>
+      <div class="player-info">
+        <h1 id="playerTitle">Judul video</h1>
+        <div class="player-meta" id="playerMeta">R.Tube</div>
+        <div class="player-actions">
+          <button id="likeBtn">♡ Suka</button><button id="shareBtn">↗ Bagikan</button><button id="saveBtn">＋ Simpan</button>
+        </div>
+        <div class="channel-row"><div class="channel-avatar">C</div><div class="channel-copy"><b id="channelTitle">Channel</b><small id="channelSubs">Video dari YouTube</small></div><button class="subscribe-btn" id="subscribeBtn">Subscribe</button></div>
+        <div class="description" id="playerDescription">Deskripsi video akan muncul di sini.</div>
+      </div>
+      <div class="section-heading"><h2>Video terkait</h2></div>
+      <div id="relatedVideos" class="video-grid"></div>
+    </section>
+
+    <section id="settingsPage" class="page">
+      <div class="section-heading"><h1>Pengaturan API</h1></div>
+      <div class="settings-card">
+        <p class="settings-note">Masukkan YouTube Data API v3 key milikmu. Kunci disimpan lokal pada perangkat ini. Untuk produksi, gunakan backend proxy agar API key tidak terekspos.</p>
+        <label for="apiKeyInput">YouTube Data API v3 Key</label>
+        <input id="apiKeyInput" type="password" placeholder="Masukkan API key">
+        <div class="settings-actions"><button class="primary-btn" id="saveApiBtn">Simpan API</button><button class="secondary-btn" id="clearApiBtn">Hapus</button></div>
+        <p id="settingsFeedback" class="feedback"></p>
+      </div>
+      <div class="settings-card">
+        <h2>Konfigurasi lanjutan</h2>
+        <label for="apiBaseInput">Base URL proxy (opsional)</label>
+        <input id="apiBaseInput" type="url" placeholder="https://api.domainmu.com">
+        <button class="primary-btn" id="saveBaseBtn">Simpan Base URL</button>
+        <p class="hint">Proxy harus menyediakan endpoint kompatibel atau sesuaikan fungsi fetch di js/app.js.</p>
+      </div>
+      <div class="settings-card">
+        <h2>Feed channel tanpa API key</h2>
+        <label for="workerInput">URL proxy RSS (Cloudflare Worker)</label>
+        <input id="workerInput" type="url" placeholder="https://rtube.namamu.workers.dev">
+        <button class="primary-btn" id="saveWorkerBtn">Simpan URL</button>
+        <p class="hint">Deploy file worker/rss-proxy.js (gratis), lalu tempel URL-nya di sini.</p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" id="bottomNav">
+    <button class="nav-item active" data-page="home"><span>⌂</span><small>Beranda</small></button>
+    <button class="nav-item" data-page="shorts"><span>▷</span><small>Shorts</small></button>
+    <button class="nav-item create-btn" id="createBtn"><span>＋</span></button>
+    <button class="nav-item" data-page="subscriptions"><span>▤</span><small>Subscription</small></button>
+    <button class="nav-item" data-page="library"><span>◉</span><small>Anda</small></button>
+  </nav>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script>
+/*
+ * ALEXANDER / DONzz — API CONFIGURATION
+ * Kredit sumber asli dipertahankan: dibuat oleh Alexander/DONzz.
+ * Lengkapi konfigurasi ini dengan API key milik Anda sendiri.
+ */
+window.APP_CONFIG = {
+  APP_NAME: "R.Tube",
+  YOUTUBE_API_KEY: "",       // Isi API key YouTube Data API v3 Anda.
+  YOUTUBE_API_BASE: "https://www.googleapis.com/youtube/v3",
+  PROXY_BASE_URL: "",        // Opsional: URL backend proxy milik Anda.
+  REGION_CODE: "ID",
+  LANGUAGE: "id",
+  MAX_RESULTS: 12,
+  USE_DEMO_IF_NO_KEY: true
+};
+
+</script>
+  <script>
+/*
+ * R.Tube — YouTube-style Mobile App
+ * Original source credit: Dibuat oleh Alexander/DONzz.
+ * Extended implementation: search, feed, player, local history/saved, API settings.
+ * This is an independent client application, not official YouTube software.
+ */
+(() => {
+  "use strict";
+  const $ = (s, root=document) => root.querySelector(s);
+  const $$ = (s, root=document) => [...root.querySelectorAll(s)];
+  const cfg = window.APP_CONFIG || {};
+  const state = {
+    page: "home", query: "", nextPageToken: null, currentVideo: null,
+    videos: [], searchResults: [], feedQuery:"trending", shortsLoaded:false, apiKey: localStorage.getItem("alex_youtube_api_key") || cfg.YOUTUBE_API_KEY || "",
+    proxy: localStorage.getItem("alex_youtube_proxy") || cfg.PROXY_BASE_URL || "",
+    history: JSON.parse(localStorage.getItem("alex_video_history") || "[]"),
+    saved: JSON.parse(localStorage.getItem("alex_video_saved") || "[]"),
+    worker: (localStorage.getItem("rtube_worker")||"").replace(/\/$/,""),
+    channels: JSON.parse(localStorage.getItem("rtube_channels") || "[]")
+  };
+
+  const demoVideos = [
+    {id:"aqz-KE-bpKQ",title:"Big Buck Bunny — Animated Short Film",channel:"Blender Studio",views:"Demo video",date:"Video contoh",description:"Contoh pemutar video. Tambahkan API key untuk hasil pencarian YouTube.",thumbnail:"https://i.ytimg.com/vi/aqz-KE-bpKQ/hqdefault.jpg"},
+    {id:"ScMzIvxBSi4",title:"Video sample untuk pengujian player",channel:"Sample Channel",views:"Demo video",date:"Video contoh",description:"Video contoh untuk menguji tampilan aplikasi.",thumbnail:"https://i.ytimg.com/vi/ScMzIvxBSi4/hqdefault.jpg"},
+    {id:"ysz5S6PUM-U",title:"Creative Commons — Sample Video",channel:"Google Developers",views:"Demo video",date:"Video contoh",description:"Contoh konten video.",thumbnail:"https://i.ytimg.com/vi/ysz5S6PUM-U/hqdefault.jpg"},
+    {id:"M7lc1UVf-VE",title:"YouTube Player API Demo",channel:"YouTube Developers",views:"Demo video",date:"Video contoh",description:"Contoh player embed.",thumbnail:"https://i.ytimg.com/vi/M7lc1UVf-VE/hqdefault.jpg"}
+  ];
+
+  function toast(message) {
+    const el=$("#toast"); el.textContent=message; el.classList.add("show");
+    clearTimeout(toast.timer); toast.timer=setTimeout(()=>el.classList.remove("show"),2200);
+  }
+  function escapeHTML(value="") {
+    return String(value).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  }
+  function setPage(page, push=true) {
+    const prev=state.page; state.page=page;
+    if(prev==="player"&&page!=="player")$("#playerFrame").innerHTML='<div class="player-loading">Pilih video untuk mulai menonton</div>';
+    if(push&&prev!==page)history.pushState({page},"");
+    if(page==="shorts")loadShorts();if(page==="subscriptions")loadSubs();syncBlob();
+    $$(".page").forEach(p=>p.classList.toggle("active",p.id===page+"Page"));
+    $$(".nav-item[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+    $("#bottomNav").style.display=["player","settings"].includes(page)?"none":"flex";
+    if(page==="settings") populateSettings();
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+  function populateSettings() {
+    $("#apiKeyInput").value=state.apiKey;
+    $("#apiBaseInput").value=state.proxy;$("#workerInput").value=state.worker;
+  }
+  function apiUrl(endpoint, params={}) {
+    const base=(state.proxy || cfg.YOUTUBE_API_BASE || "https://www.googleapis.com/youtube/v3").replace(/\/$/,"");
+    const url=new URL(base+"/"+endpoint);
+    Object.entries({...params,key:state.apiKey,...(endpoint==="search"?{regionCode:cfg.REGION_CODE||"ID",relevanceLanguage:cfg.LANGUAGE||"id"}:{})}).forEach(([k,v])=>{if(v!==undefined&&v!==null&&v!=="")url.searchParams.set(k,v)});
+    return url.toString();
+  }
+  async function youtubeRequest(endpoint, params={}) {
+    if(!state.apiKey) throw new Error("Tambahkan API key terlebih dahulu.");
+    const url=apiUrl(endpoint,params), ck="alex_cache_"+url.replace(/key=[^&]*/,"");
+    try{const c=JSON.parse(sessionStorage.getItem(ck)||"null");if(c&&Date.now()-c.t<6e5)return c.d}catch(e){}
+    const response=await fetch(url);
+    const data=await response.json();
+    if(!response.ok){
+      if(data?.error?.errors?.[0]?.reason==="quotaExceeded") throw new Error("Kuota harian API habis. Coba lagi besok atau pakai API key lain.");
+      throw new Error(data?.error?.message || "Permintaan API gagal.");
+    }
+    try{sessionStorage.setItem(ck,JSON.stringify({t:Date.now(),d:data}))}catch(e){}
+    return data;
+  }
+  const fmtDur=iso=>{const m=/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/.exec(iso||"");if(!m)return"";const h=+m[1]||0,mi=+m[2]||0,sc=+m[3]||0,p=n=>String(n).padStart(2,"0");return h?`${h}:${p(mi)}:${p(sc)}`:`${mi}:${p(sc)}`};
+  const fmtViews=n=>n?new Intl.NumberFormat("id-ID",{notation:"compact"}).format(Number(n))+" x ditonton":"";
+  async function enrich(items){
+    if(!items.length)return items;
+    try{
+      const d=await youtubeRequest("videos",{part:"snippet,contentDetails,statistics",id:items.map(v=>v.id).join(",")});
+      const map=new Map((d.items||[]).map(x=>[x.id,x]));
+      return items.map(v=>{const x=map.get(v.id);return x?{...v,duration:fmtDur(x.contentDetails?.duration),views:fmtViews(x.statistics?.viewCount),description:x.snippet?.description||v.description}:v});
+    }catch(e){return items}
+  }
+  async function loadShorts(){
+    if(!state.apiKey||state.shortsLoaded)return;
+    try{
+      const d=await youtubeRequest("search",{part:"snippet",type:"video",q:"#shorts",videoDuration:"short",maxResults:cfg.MAX_RESULTS||12});
+      const items=await enrich((d.items||[]).map(normalize).filter(Boolean));
+      state.shortsLoaded=true;$("#shortsPlaceholder").style.display="none";renderVideos(items,"#shortsGrid");
+    }catch(err){toast(err.message)}
+  }
+  function updateSaveBtn(){$("#saveBtn").textContent=state.saved.some(x=>x.id===state.currentVideo?.id)?"✓ Tersimpan":"＋ Simpan"}
+  function normalize(item) {
+    const id=typeof item.id==="string"?item.id:(item.id?.videoId || item.snippet?.resourceId?.videoId);
+    const s=item.snippet||item;
+    if(!id)return null;
+    return {
+      id,title:s.title||"Tanpa judul",channel:s.channelTitle||"Channel YouTube",
+      views:item.statistics?.viewCount?Number(item.statistics.viewCount).toLocaleString("id-ID")+" views":"",
+      date:s.publishedAt?new Date(s.publishedAt).toLocaleDateString("id-ID"):"",
+      description:s.description||"",thumbnail:s.thumbnails?.high?.url||s.thumbnails?.medium?.url||`https://i.ytimg.com/vi/${id}/hqdefault.jpg`
+    };
+  }
+  function renderVideos(items, target) {
+    const root=$(target);
+    if(!items.length){root.innerHTML='<div class="empty-state"><h2>Tidak ada video ditemukan</h2><p>Coba kata kunci lain atau periksa konfigurasi API.</p></div>';return;}
+    root.innerHTML=items.map(v=>`
+      <article class="video-card" data-video="${escapeHTML(v.id)}">
+        <div class="thumb-wrap"><img class="thumb" loading="lazy" src="${escapeHTML(v.thumbnail)}" alt="${escapeHTML(v.title)}">${v.duration?`<span class="duration">${escapeHTML(v.duration)}</span>`:""}</div>
+        <div class="video-details"><div class="channel-dot">${escapeHTML((v.channel||"C").slice(0,1).toUpperCase())}</div>
+          <div class="video-copy"><h3>${escapeHTML(v.title)}</h3><p>${escapeHTML(v.channel)}</p><p>${escapeHTML([v.views,v.date].filter(Boolean).join(" • ") || "Tonton video")}</p></div>
+          <button class="more-btn" aria-label="Opsi">⋮</button>
+        </div>
+      </article>`).join("");
+    $$(".video-card",root).forEach(card=>card.addEventListener("click",()=>openVideo(items.find(v=>v.id===card.dataset.video))));
+  }
+  async function loadFeed(query="trending", append=false) {
+    const grid=$("#videoGrid");
+    if(!append){grid.innerHTML='<div class="empty-state">Memuat video…</div>';state.nextPageToken=null;state.feedQuery=query;}
+    if(!state.apiKey){
+      state.videos=append?[...state.videos,...demoVideos]:demoVideos;
+      $("#apiStatus").textContent="Mode demo";
+      renderVideos(state.videos,"#videoGrid");return;
+    }
+    try{
+      const data=await youtubeRequest("search",{part:"snippet",type:"video",q:query==="trending"?"popular":query,maxResults:cfg.MAX_RESULTS||12,order:query==="trending"?"viewCount":"relevance",pageToken:append?state.nextPageToken:undefined});
+      const items=await enrich((data.items||[]).map(normalize).filter(Boolean));
+      state.videos=append?[...state.videos,...items]:items;state.nextPageToken=data.nextPageToken||null;
+      $("#apiStatus").textContent="API aktif";renderVideos(state.videos,"#videoGrid");
+    }catch(err){$("#apiStatus").textContent="API bermasalah";grid.innerHTML=`<div class="empty-state"><h2>Gagal memuat video</h2><p>${escapeHTML(err.message)}</p></div>`;}
+  }
+  function parseVideoId(t){
+    const m=t.match(/(?:youtu\.be\/|[?&]v=|shorts\/|embed\/|live\/)([\w-]{11})/);
+    if(m)return m[1];
+    return /^[\w-]{11}$/.test(t)&&/[0-9A-Z_-]/.test(t)?t:null;
+  }
+  async function openLink(id,raw){
+    const v={id,title:"Video YouTube",channel:"YouTube",views:"",date:"",description:"",thumbnail:`https://i.ytimg.com/vi/${id}/hqdefault.jpg`};
+    openVideo(v);
+    try{ // best-effort: ambil judul (bisa gagal karena CORS; abaikan)
+      const r=await fetch("https://www.youtube.com/oembed?format=json&url="+encodeURIComponent("https://www.youtube.com/watch?v="+id));
+      const d=await r.json();v.title=d.title||v.title;v.channel=d.author_name||v.channel;
+      $("#playerTitle").textContent=v.title;$("#channelTitle").textContent=v.channel;
+      state.history=state.history.map(x=>x.id===id?v:x);localStorage.setItem("alex_video_history",JSON.stringify(state.history));
+    }catch(e){}
+  }
+  const saveChannels=()=>localStorage.setItem("rtube_channels",JSON.stringify(state.channels));
+  function renderChips(){
+    $("#channelChips").innerHTML=state.channels.map(c=>`<button class="chip" data-rm="${escapeHTML(c.id)}">${escapeHTML(c.name)} ✕</button>`).join("");
+  }
+  async function loadSubs(){
+    renderChips();const note=$("#subsNote"),feed=$("#subsFeed");
+    if(!state.channels.length){note.textContent="Belum ada channel. Tambahkan @namachannel atau ID channel di atas.";feed.innerHTML="";return;}
+    if(!state.worker){note.textContent="Isi URL proxy RSS dulu di Anda → Pengaturan API (lihat worker/rss-proxy.js).";feed.innerHTML="";return;}
+    note.textContent="Memuat feed…";
+    const res=await Promise.allSettled(state.channels.map(c=>fetch(`${state.worker}/?channel=${encodeURIComponent(c.id)}`).then(r=>r.json())));
+    const items=res.flatMap(r=>r.status==="fulfilled"&&r.value.videos?r.value.videos.map(v=>({id:v.id,title:v.title,channel:r.value.name,views:"",date:new Date(v.published).toLocaleDateString("id-ID"),ts:Date.parse(v.published),description:"",thumbnail:`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`})):[]);
+    items.sort((a,b)=>b.ts-a.ts);
+    note.textContent=items.length?"":"Feed gagal dimuat. Periksa URL proxy.";
+    state.videos=items.length?items:state.videos;renderVideos(items.slice(0,30),"#subsFeed");
+  }
+  async function addChannel(text){
+    text=text.trim();if(!text)return;
+    if(!state.worker)return toast("Isi URL proxy RSS dulu di Pengaturan.");
+    const q=/^UC[\w-]{22}$/.test(text)?"channel="+text:"handle="+encodeURIComponent(text.replace(/^https?:\/\/(www\.)?youtube\.com\//,""));
+    try{
+      const d=await fetch(`${state.worker}/?${q}`).then(r=>r.json());
+      if(d.error)throw new Error(d.error);
+      if(!state.channels.some(c=>c.id===d.id)){state.channels.push({id:d.id,name:d.name});saveChannels();}
+      $("#channelInput").value="";toast("Channel ditambahkan");loadSubs();
+    }catch(e){toast(e.message||"Gagal menambah channel")}
+  }
+  async function searchVideos(query) {
+    if(!query.trim())return;
+    const vid=parseVideoId(query.trim());
+    if(vid)return openLink(vid,query.trim());
+    state.query=query;setPage("search");$("#searchResults").innerHTML='<div class="empty-state">Mencari video…</div>';
+    if(!state.apiKey){const matches=demoVideos.filter(v=>(v.title+" "+v.channel).toLowerCase().includes(query.toLowerCase()));state.searchResults=matches.length?matches:demoVideos;renderVideos(state.searchResults,"#searchResults");toast("Mode demo: isi API key untuk pencarian penuh.");return;}
+    try{
+      const data=await youtubeRequest("search",{part:"snippet",type:"video",q:query,maxResults:cfg.MAX_RESULTS||12,order:"relevance"});
+      state.searchResults=await enrich((data.items||[]).map(normalize).filter(Boolean));renderVideos(state.searchResults,"#searchResults");
+    }catch(err){$("#searchResults").innerHTML=`<div class="empty-state"><h2>Pencarian gagal</h2><p>${escapeHTML(err.message)}</p></div>`;}
+  }
+  function openVideo(video) {
+    if(!video)return;
+    state.currentVideo=video;
+    state.history=[video,...state.history.filter(v=>v.id!==video.id)].slice(0,50);
+    localStorage.setItem("alex_video_history",JSON.stringify(state.history));
+    $("#playerTitle").textContent=video.title;$("#playerMeta").textContent=[video.views,video.date].filter(Boolean).join(" • ");
+    $("#channelTitle").textContent=video.channel;$("#playerDescription").textContent=video.description||"Tidak ada deskripsi.";
+    $("#playerFrame").innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(video.id)}?autoplay=1&rel=0" title="${escapeHTML(video.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+    const pool=[...state.videos,...state.searchResults,...state.history].filter((v,i,a)=>v.id!==video.id&&a.findIndex(x=>x.id===v.id)===i);const related=pool.slice(0,6);updateSaveBtn();renderVideos(related,"#relatedVideos");
+    setPage("player");
+  }
+  function saveCurrent() {
+    const v=state.currentVideo;if(!v)return;
+    const exists=state.saved.some(x=>x.id===v.id);
+    state.saved=exists?state.saved.filter(x=>x.id!==v.id):[v,...state.saved];
+    localStorage.setItem("alex_video_saved",JSON.stringify(state.saved));updateSaveBtn();toast(exists?"Dihapus dari simpanan":"Video disimpan");
+  }
+  function populateLocalList(type) {
+    const data=type==="history"?state.history:state.saved;
+    setPage("search");
+    $("#searchResults").innerHTML="";
+    if(!data.length){$("#searchResults").innerHTML='<div class="empty-state"><h2>Belum ada video</h2><p>Video akan muncul setelah kamu menonton atau menyimpannya.</p></div>';return;}
+    renderVideos(data,"#searchResults");
+  }
+
+  $("#searchForm").addEventListener("submit",e=>{e.preventDefault();searchVideos($("#searchInput").value)});
+  $("#searchFocusBtn").addEventListener("click",()=>{$("#searchInput").focus();window.scrollTo({top:0,behavior:"smooth"})});
+  $("#categoryChips").addEventListener("click",e=>{const chip=e.target.closest(".chip");if(!chip)return;$$(".chip").forEach(x=>x.classList.toggle("active",x===chip));loadFeed(chip.dataset.query)});
+  $("#loadMoreBtn").addEventListener("click",()=>state.nextPageToken?loadFeed(state.feedQuery,true):toast(state.apiKey?"Tidak ada halaman berikutnya.":"Tambahkan API key untuk memuat lebih banyak video."));
+  $$(".nav-item[data-page]").forEach(b=>b.addEventListener("click",()=>setPage(b.dataset.page)));
+  $$("[data-page]").filter(b=>!b.classList.contains("nav-item")).forEach(b=>b.addEventListener("click",()=>setPage(b.dataset.page)));
+  $("#saveApiBtn").addEventListener("click",()=>{state.apiKey=$("#apiKeyInput").value.trim();localStorage.setItem("alex_youtube_api_key",state.apiKey);$("#settingsFeedback").textContent="API key disimpan di perangkat ini.";toast("API key tersimpan");state.shortsLoaded=false;loadFeed("trending")});
+  $("#clearApiBtn").addEventListener("click",()=>{state.apiKey="";localStorage.removeItem("alex_youtube_api_key");$("#apiKeyInput").value="";$("#settingsFeedback").textContent="API key dihapus.";state.shortsLoaded=false;loadFeed("trending")});
+  $("#saveBaseBtn").addEventListener("click",()=>{state.proxy=$("#apiBaseInput").value.trim().replace(/\/$/,"");localStorage.setItem("alex_youtube_proxy",state.proxy);toast("Base URL disimpan")});
+  $("#backBtn").addEventListener("click",()=>history.state&&history.state.page!=="home"&&history.length>1?history.back():setPage("home"));
+  window.addEventListener("popstate",e=>setPage(e.state?.page||"home",false));
+  history.replaceState({page:"home"},"");
+  $("#channelForm").addEventListener("submit",e=>{e.preventDefault();addChannel($("#channelInput").value)});
+  $("#channelChips").addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(!b)return;state.channels=state.channels.filter(c=>c.id!==b.dataset.rm);saveChannels();loadSubs()});
+  $("#saveWorkerBtn").addEventListener("click",()=>{state.worker=$("#workerInput").value.trim().replace(/\/$/,"");localStorage.setItem("rtube_worker",state.worker);toast("URL proxy tersimpan")});
+  $("#saveBtn").addEventListener("click",saveCurrent);
+  $("#likeBtn").addEventListener("click",()=>toast("Login backend diperlukan untuk menyimpan like ke akun."));
+  $("#subscribeBtn").addEventListener("click",()=>toast("Fitur subscribe memerlukan OAuth 2.0 dan backend."));
+  $("#shareBtn").addEventListener("click",async()=>{if(!state.currentVideo)return;const url=`https://www.youtube.com/watch?v=${state.currentVideo.id}`;try{if(navigator.share)await navigator.share({title:state.currentVideo.title,url});else{await navigator.clipboard.writeText(url);toast("Link video disalin")}}catch(e){}});
+  $("#profileBtn").addEventListener("click",()=>setPage("library"));
+  $("#menuBtn").addEventListener("click",()=>setPage("library"));
+  $("#castBtn").addEventListener("click",()=>toast("Cast memerlukan dukungan perangkat dan player khusus."));
+  $("#createBtn").addEventListener("click",()=>toast("Upload video memerlukan autentikasi OAuth dan backend."));
+  $("#bottomNav").addEventListener("click",e=>{const item=e.target.closest(".nav-item[data-page]");if(item)setPage(item.dataset.page)});
+  $("#libraryPage").addEventListener("click",e=>{const item=e.target.closest("[data-action]");if(!item)return;if(item.dataset.action==="history")populateLocalList("history");if(item.dataset.action==="saved")populateLocalList("saved");if(item.dataset.action==="settings")setPage("settings")});
+
+  /* ===== Liquid Glass nav: blob elastis, drag, snap (iOS 26 style) ===== */
+  const nav=$("#bottomNav"), navItems=$$(".nav-item",nav), blob=document.createElement("span"), blobI=document.createElement("i");
+  blob.className="liquid-blob"; blob.appendChild(blobI); nav.prepend(blob);
+  const pageIdx={home:0,shorts:1,subscriptions:3,library:4};
+  let blobIdx=0, nd={down:false,moved:false,x0:0,idx:0,lastX:0,lastT:0}, swallow=false;
+  function placeBlob(i,instant){
+    const it=navItems[i]; if(!it||!it.offsetWidth)return;
+    blob.style.transition=instant?"none":""; blob.style.width=it.offsetWidth+"px";
+    blob.style.transform=`translateX(${it.offsetLeft}px)`; blobIdx=i;
+    if(!instant)blobI.animate([{transform:"scaleX(1)"},{transform:"scaleX(1.45) scaleY(.88)"},{transform:"scaleX(1)"}],{duration:480,easing:"ease-out"});
+  }
+  function syncBlob(){ if(state.page in pageIdx&&pageIdx[state.page]!==blobIdx)placeBlob(pageIdx[state.page]); }
+  const navIdxAt=x=>{const r=nav.getBoundingClientRect();return Math.max(0,Math.min(4,Math.floor((x-r.left-6)/((r.width-12)/5))))};
+  nav.addEventListener("click",e=>{if(swallow){e.stopPropagation();e.preventDefault();swallow=false}},true);
+  nav.addEventListener("pointerdown",e=>{nd={down:true,moved:false,x0:e.clientX,idx:navIdxAt(e.clientX),lastX:e.clientX,lastT:e.timeStamp};navItems[nd.idx].classList.add("pressed")});
+  nav.addEventListener("pointermove",e=>{
+    if(!nd.down)return;
+    if(!nd.moved){if(Math.abs(e.clientX-nd.x0)<6)return;nd.moved=true;nav.setPointerCapture(e.pointerId);navItems.forEach(i=>i.classList.remove("pressed"));blob.style.transition="none";}
+    const r=nav.getBoundingClientRect(),w=navItems[0].offsetWidth,min=navItems[0].offsetLeft,max=navItems[4].offsetLeft;
+    const x=Math.max(min,Math.min(max,e.clientX-r.left-w/2));
+    blob.style.transform=`translateX(${x}px)`;
+    // Stretch berdasar POSISI (maks di antara dua ikon, normal saat tepat di ikon) + KECEPATAN
+    const pos=(x-min)/(max-min)*4, between=Math.sin(Math.PI*(pos-Math.floor(pos)));
+    const v=Math.abs(e.clientX-nd.lastX)/Math.max(1,e.timeStamp-nd.lastT);
+    const sx=1+.32*between+Math.min(v*.12,.28);
+    blobI.style.transform=`scaleX(${sx}) scaleY(${1-(sx-1)*.45})`;
+    nd.lastX=e.clientX;nd.lastT=e.timeStamp;
+    const i=navIdxAt(e.clientX);if(i!==nd.idx){nd.idx=i;navItems.forEach((n,k)=>n.classList.toggle("hot",k===i))}
+  });
+  const navUp=()=>{
+    if(!nd.down)return;nd.down=false;
+    navItems.forEach(i=>i.classList.remove("pressed","hot"));
+    if(!nd.moved)return;
+    blobI.style.transform="";placeBlob(nd.idx);swallow=true;setTimeout(()=>swallow=false,50);
+    navItems[nd.idx].click(); // jalankan aksi item; blob kembali ke halaman aktif bila item = aksi (mis. tombol +)
+    setTimeout(syncBlob,0);setTimeout(()=>{if(state.page in pageIdx)placeBlob(pageIdx[state.page])},700);
+  };
+  nav.addEventListener("pointerup",navUp);nav.addEventListener("pointercancel",navUp);
+  navItems[2].addEventListener("click",()=>setTimeout(()=>{if(state.page in pageIdx)placeBlob(pageIdx[state.page])},450));
+  addEventListener("resize",()=>placeBlob(blobIdx,true));
+  requestAnimationFrame(()=>placeBlob(0,true));
+  if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+  loadFeed("trending");
+})();
+
+</script>
+</body>
+</html>
